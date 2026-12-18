@@ -24,13 +24,13 @@ export const options = {
   },
 
   thresholds: {
-    http_req_failed: [{ threshold: 'rate<0.01', abortOnFail: true, delayAbortEval: '15s' }],
-    http_req_duration: [{ threshold: 'p(95)<30000', abortOnFail: true, delayAbortEval: '15s' }],
+    http_req_failed: [{ threshold: 'rate<0.01', abortOnFail: true, delayAbortEval: '10s' }],
+    http_req_duration: [{ threshold: 'p(95)<30000', abortOnFail: true, delayAbortEval: '10s' }],
   },
 };
 
 export default function () {
-  const res = http.get(TARGET_URL, { timeout: '60s' });
+  const res = http.get(TARGET_URL);
   check(res, {
     'status is 200': (res) => res.status === 200,
   });

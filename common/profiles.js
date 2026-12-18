@@ -1,0 +1,153 @@
+export const PROFILES = {
+  '10kb': {
+    path: '/small/10kb.bin',
+    p95LimitMs: 300,
+    abortDelay: '20s',
+    rps: {
+      startRate: 2000,
+      timeUnit: '1s',
+      preAllocatedVUs: 300,
+      maxVUs: 15000,
+      stages: [
+        { duration: '30s', target: 5000 },
+        { duration: '30s', target: 10000 },
+        { duration: '30s', target: 20000 },
+        { duration: '30s', target: 30000 },
+        { duration: '30s', target: 35000 },
+        { duration: '30s', target: 45000 },
+      ],
+    },
+    vus: {
+      startVUs: 100,
+      gracefulRampDown: '10s',
+      stages: [
+        { duration: '30s', target: 500 },
+        { duration: '30s', target: 1500 },
+        { duration: '30s', target: 3000 },
+        { duration: '30s', target: 5000 },
+        { duration: '30s', target: 8000 },
+        { duration: '30s', target: 12000 },
+      ],
+    },
+    soak: {
+      duration: '20m',
+      rate: 27000,
+      timeUnit: '1s',
+      preAllocatedVUs: 500,
+      maxVUs: 5000,
+    },
+  },
+
+  '100kb': {
+    path: '/small/100kb.bin',
+    p95LimitMs: 300,
+    abortDelay: '20s',
+    rps: {
+      startRate: 500,
+      timeUnit: '1s',
+      preAllocatedVUs: 200,
+      maxVUs: 5000,
+      stages: [
+        { duration: '30s', target: 1000 },
+        { duration: '30s', target: 2000 },
+        { duration: '30s', target: 3000 },
+        { duration: '30s', target: 3500 },
+        { duration: '30s', target: 4000 },
+        { duration: '30s', target: 5000 },
+      ],
+    },
+    vus: {
+      startVUs: 50,
+      gracefulRampDown: '10s',
+      stages: [
+        { duration: '30s', target: 200 },
+        { duration: '30s', target: 500 },
+        { duration: '30s', target: 800 },
+        { duration: '30s', target: 1100 },
+        { duration: '30s', target: 1500 },
+        { duration: '30s', target: 2000 },
+      ],
+    },
+    soak: {
+      duration: '20m',
+      rate: 2700,
+      timeUnit: '1s',
+      preAllocatedVUs: 180,
+      maxVUs: 1500,
+    },
+  },
+
+  '100mb': {
+    path: '/large/100mb.bin',
+    p95LimitMs: 3000,
+    abortDelay: '30s',
+    rps: {
+      startRate: 1,
+      timeUnit: '1s',
+      preAllocatedVUs: 20,
+      maxVUs: 1000,
+      stages: [
+        { duration: '30s', target: 1 },
+        { duration: '30s', target: 2 },
+        { duration: '30s', target: 3 },
+        { duration: '30s', target: 4 },
+        { duration: '30s', target: 5 },
+      ],
+    },
+    vus: {
+      startVUs: 1,
+      gracefulRampDown: '10s',
+      stages: [
+        { duration: '30s', target: 3 },
+        { duration: '30s', target: 6 },
+        { duration: '30s', target: 10 },
+        { duration: '30s', target: 15 },
+        { duration: '30s', target: 25 },
+      ],
+    },
+    soak: {
+      duration: '20m',
+      rate: 27,
+      timeUnit: '10s',
+      preAllocatedVUs: 15,
+      maxVUs: 60,
+    },
+  },
+
+  '1gb': {
+    path: '/large/1gb.bin',
+    p95LimitMs: 15000,
+    abortDelay: '40s',
+    rps: {
+      startRate: 1,
+      timeUnit: '10s',
+      preAllocatedVUs: 10,
+      maxVUs: 100,
+      stages: [
+        { duration: '60s', target: 1 },
+        { duration: '60s', target: 2 },
+        { duration: '60s', target: 3 },
+        { duration: '60s', target: 4 },
+        { duration: '60s', target: 5 },
+      ],
+    },
+    vus: {
+      startVUs: 1,
+      gracefulRampDown: '15s',
+      stages: [
+        { duration: '60s', target: 2 },
+        { duration: '60s', target: 4 },
+        { duration: '60s', target: 6 },
+        { duration: '60s', target: 10 },
+        { duration: '60s', target: 15 },
+      ],
+    },
+    soak: {
+      duration: '25m',
+      rate: 16,
+      timeUnit: '1m',
+      preAllocatedVUs: 10,
+      maxVUs: 30,
+    },
+  },
+};
